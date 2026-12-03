@@ -17,7 +17,10 @@
 .tabs button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:38px;font-weight:700;font-size:14px;color:#6b5b80}
 .tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 3px 10px -6px #7a5aaa80}
 :root[data-list=xmas] .top{background:#d3efe2 radial-gradient(#ffffffd0 1.6px,transparent 2.2px) 0 0/26px 26px}
-:root[data-list=xmas] .gm,:root:not([data-list=xmas]) .gx{display:none}
+.gx,.gj{display:none}
+:root[data-list=xmas] .gm,:root[data-list=japan] .gm{display:none}
+:root[data-list=xmas] .gx,:root[data-list=japan] .gj{display:inline}
+:root[data-list=japan] .top{background:#e2e4ff radial-gradient(#ffc6d8 2px,transparent 2.6px) 0 0/30px 30px}
 html,body{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -96,7 +99,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-  <div><div class="tabs" role="group" aria-label="Lists"><button data-l="main" aria-pressed="true">Groceries</button><button data-l="xmas" aria-pressed="false">Christmas</button></div><h1 id="ttl">Shopping list</h1><p class="sum" id="sum"></p>
+  <div><div class="tabs" role="group" aria-label="Lists"><button data-l="main" aria-pressed="true">Groceries</button><button data-l="xmas" aria-pressed="false">Christmas</button><button data-l="japan" aria-pressed="false">Japan</button></div><h1 id="ttl">Shopping list</h1><p class="sum" id="sum"></p>
     <div class="acts"><button class="pill" id="sign" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Sign in to sync</button><button class="pill" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy list</button><button class="pill" id="fresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>Start fresh</button></div>
   </div>
   <div class="tote" aria-hidden="true"><svg viewBox="0 0 200 172">
@@ -114,6 +117,14 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
     <g class="gd" data-i="3"><circle cx="124" cy="62" r="15" fill="#a9d2ff"/><circle cx="119" cy="57" r="4" fill="#d6eaff"/><rect x="119" y="43" width="10" height="6" rx="2" fill="#ffd98a"/></g>
     <g class="gd" data-i="4"><rect x="74" y="50" width="28" height="30" rx="3" fill="#bfead3"/><rect x="85" y="50" width="6" height="30" fill="#ff9fbf"/><rect x="74" y="60" width="28" height="5" fill="#ff9fbf"/></g>
     <g class="gd" data-i="5"><circle cx="144" cy="72" r="11" fill="#e3d9ff"/><circle cx="140" cy="68" r="3" fill="#f3eeff"/><rect x="140" y="59" width="8" height="5" rx="2" fill="#ffd98a"/></g>
+    </g>
+    <g class="gj">
+    <g class="gd" data-i="0"><path d="M50 22l4 40M58 20l2 42M66 22l-2 40" stroke="#c98a5a" stroke-width="4" stroke-linecap="round"/><path d="M50 22l1.5 14M58 20l.8 14M66 22l-1 14" stroke="#7a4a3a" stroke-width="4.5" stroke-linecap="round"/><rect x="42" y="42" width="32" height="40" rx="3" fill="#ff9fbf"/><rect x="42" y="52" width="32" height="8" fill="#fff" opacity=".8"/></g>
+    <g class="gd" data-i="1"><path d="M100 28q4-4 8 0l20 36q2 8-6 8H86q-8 0-6-8z" fill="#fff" stroke="#efe6f6" stroke-width="2"/><rect x="92" y="54" width="24" height="18" rx="2" fill="#4a4560"/></g>
+    <g class="gd" data-i="2"><rect x="128" y="34" width="26" height="44" rx="4" fill="#a6d9a0"/><rect x="126" y="30" width="30" height="9" rx="3" fill="#8cc886"/><circle cx="141" cy="58" r="6" fill="#fff" opacity=".85"/></g>
+    <g class="gd" data-i="3"><ellipse cx="80" cy="62" rx="15" ry="17" fill="#ff9f9f"/><ellipse cx="80" cy="58" rx="9" ry="8" fill="#fff4f0"/><circle cx="77" cy="58" r="1.8" fill="#4a4560"/><circle cx="83" cy="58" r="1.8" fill="#4a4560"/></g>
+    <g class="gd" data-i="4"><g fill="#ffc6d8"><circle cx="164" cy="30" r="7"/><circle cx="174" cy="37" r="7"/><circle cx="170" cy="49" r="7"/><circle cx="158" cy="49" r="7"/><circle cx="154" cy="37" r="7"/></g><circle cx="164" cy="40" r="4" fill="#ffd98a"/></g>
+    <g class="gd" data-i="5"><rect x="110" y="36" width="14" height="44" rx="6" fill="#a8e6e6"/><rect x="113" y="24" width="8" height="16" rx="3" fill="#8fd8d8"/><circle cx="117" cy="44" r="3.5" fill="#fff"/></g>
     </g>
     <path d="M66 74C66 24 96 24 96 74M104 74C104 24 134 24 134 74" fill="none" stroke="#a892f0" stroke-width="7" stroke-linecap="round"/>
     <path d="M28 74h144l-11 86q-1 6-7 6H46q-6 0-7-6z" fill="#c9b8ff"/>
@@ -165,9 +176,18 @@ const XCATS=[
  {id:'deco',l:'Decorations',c:'#d5f5e3',d:'#5cbf8a',k:['tree','sapin','light','guirlande','garland','ornament','bauble','boule','decoration','deco','candle','bougie','wreath','couronne','star','etoile','angel','ange','creche','nativity','tinsel','mistletoe','gui','houx','holly','advent','avent','stocking','chaussette','santa','pere noel','nappe','tablecloth','napkin','serviette']},
  {id:'wrap',l:'Wrapping & cards',c:'#e7dfff',d:'#9a85e0',k:['wrapping','emballage','paper','papier','ribbon','ruban','bolduc','tape','scotch','card','carte','tag','etiquette','gift bag','pochette','box','boite','envelope','enveloppe','stamp','timbre']},
  {id:'other',l:'Other',c:'#ecebf3',d:'#9a98b0',k:[]}];
+const JCATS=[
+ {id:'snacks',l:'Snacks & sweets',c:'#ffd9e2',d:'#ee8aa4',k:['kitkat','kit kat','pocky','snack','candy','bonbon','sweets','chocolate','chocolat','mochi','daifuku','senbei','cracker','hi chew','hi-chew','gumm','tokyo banana','royce','jagariko','calbee','umaibo','wagashi','okashi','dorayaki','taiyaki','cup noodle','お菓子','ポッキー','キットカット','餅','せんべい','グミ']},
+ {id:'beauty',l:'Beauty & pharmacy',c:'#e7dfff',d:'#9a85e0',k:['skincare','skin care','sunscreen','creme solaire','spf','biore','anessa','hada labo','shiseido','lotion','toner','serum','mask','masque','face','shampoo','makeup','maquillage','lip','mascara','eyeliner','cosmetic','cosmetique','medicine','medicament','eye drop','collyre','rohto','plaster','pansement','vitamin','cleansing','nail','vernis','日焼け止め','化粧水','目薬','薬','コスメ']},
+ {id:'clothes',l:'Clothes & accessories',c:'#d6ecff',d:'#6aaee8',k:['uniqlo','heattech','airism','shirt','t-shirt','tee','chemise','sock','chaussette','tabi','pants','pantalon','jean','jacket','veste','coat','manteau','dress','robe','shoe','chaussure','sneaker','basket','bag','sac','yukata','kimono','hat','chapeau','cap','scarf','echarpe','pyjama','ユニクロ','靴下']},
+ {id:'home',l:'Home & kitchen',c:'#d5f5e3',d:'#5cbf8a',k:['muji','daiso','chopstick','baguettes','hashi','bowl','bol','mug','tasse','teacup','teapot','theiere','bento','knife','couteau','towel','serviette','tenugui','furoshiki','stationer','papeterie','pen','stylo','notebook','carnet','washi','sticker','autocollant','plate','assiette','箸','茶碗','弁当','無印','ダイソー','文房具']},
+ {id:'food',l:'Food & drinks',c:'#fff2b3',d:'#d9b52c',k:['matcha','tea','the','sencha','hojicha','genmaicha','miso','dashi','soy','shoyu','sauce','mirin','sake','ponzu','furikake','nori','rice','riz','curry','ramen','udon','soba','noodle','nouille','wasabi','yuzu','umeboshi','katsuobushi','kewpie','mayo','natto','tofu','whisky','ramune','calpis','sesame','sesame','抹茶','お茶','味噌','醤油','だし','海苔','ふりかけ','カレー','ラーメン','酒','米']},
+ {id:'gifts',l:'Gifts & omiyage',c:'#ffe4cc',d:'#eea25f',k:['omiyage','souvenir','gift','cadeau','present','for ','pour ','お土産']},
+ {id:'other',l:'Other',c:'#ecebf3',d:'#9a98b0',k:[]}];
 const LISTS={
  main:{title:'Shopping list',doc:'main',cats:CATS,det:DET,def:'other',ls:'pastel-shopping-v1',ph:'Add something, e.g. 2 lemons',empty:'Your list is empty',hint:'Type above or tap one of your usuals.',seed:SEED},
- xmas:{title:'Christmas list',doc:'christmas',cats:XCATS,det:['deco','food','wrap','gifts'],def:'gifts',ls:'pastel-shopping-xmas',ph:'Add something, e.g. fairy lights',empty:'Your Christmas list is empty',hint:'Add gifts, decorations, festive food or wrapping.',seed:{updated:1,sample:false,items:[],hist:{}}}};
+ xmas:{title:'Christmas list',doc:'christmas',cats:XCATS,det:['deco','food','wrap','gifts'],def:'gifts',ls:'pastel-shopping-xmas',ph:'Add something, e.g. fairy lights',empty:'Your Christmas list is empty',hint:'Add gifts, decorations, festive food or wrapping.',seed:{updated:1,sample:false,items:[],hist:{}}},
+ japan:{title:'Japan list',doc:'japan',cats:JCATS,det:['snacks','beauty','clothes','home','food','gifts'],def:'other',ls:'pastel-shopping-japan',ph:'Add something, e.g. Pocky',empty:'Your Japan list is empty',hint:'Add snacks, beauty finds, Uniqlo, Muji, omiyage…',seed:{updated:1,sample:false,items:[],hist:{}}}};
 let cur='main';try{const c=localStorage.getItem('pastel-shopping-cur');if(LISTS[c])cur=c}catch(e){}
 const L=()=>LISTS[cur],CC=()=>L().cats;
 const C=id=>CC().find(c=>c.id===id)||CC()[CC().length-1];
@@ -183,7 +203,7 @@ for(const id in LISTS){ST[id]=JSON.parse(JSON.stringify(LISTS[id].seed));try{con
 let S=ST[cur];
 function show(id){cur=id;S=ST[id];manual=null;try{localStorage.setItem('pastel-shopping-cur',id)}catch(e){}document.documentElement.dataset.list=id;$('ttl').textContent=L().title;document.title=L().title;$('inp').placeholder=L().ph;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===id));if(editing){editing=null;$('ov').classList.remove('on')}render();scrollTo(0,0)}
 let undoSnap=null,tTimer=0,manual=null,editing=null;
-function detect(name){const n=norm(name),t=n.split(/[^a-z0-9]+/).filter(Boolean);for(const id of L().det){for(const k of C(id).k){if(k.includes(' ')?n.includes(k):t.some(w=>w.startsWith(k)))return id}}return L().def}
+function detect(name){const n=norm(name),t=n.split(/[^a-z0-9]+/).filter(Boolean);for(const id of L().det){for(const k of C(id).k){if(/[ \u0080-\uffff]/.test(k)?n.includes(norm(k)):t.some(w=>w.startsWith(k)))return id}}return L().def}
 function parse(raw){let s=raw.trim().replace(/\s+/g,' ').replace(/[.,;:!?]+$/,''),q=1,m;if(!s)return null;if(m=s.match(/^(\d{1,2})\s*[x×]?\s+(.+)$/i)){q=+m[1];s=m[2]}else if(m=s.match(/^(.+?)\s*[x×]\s*(\d{1,2})$/i)){s=m[1];q=+m[2]}return{name:cap(s),qty:Math.max(1,q)}}
 function add(raw,cat){const p=parse(raw);if(!p)return;const key=low(p.name);const ex=S.items.find(i=>low(i.name)===key);const c=cat||(ex&&ex.cat)||(S.hist[key]&&S.hist[key].cat)||detect(p.name);
  if(ex){if(ex.done){ex.done=false;ex.qty=p.qty}else ex.qty+=p.qty;ex.cat=c}else S.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:p.name,qty:p.qty,cat:c,done:false});
