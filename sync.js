@@ -3,11 +3,11 @@ const SL=window.SL,CFG=window.FIREBASE_CONFIG;
 const low=s=>String(s).trim().toLowerCase();
 const toRemote=S=>({updated:S.updated||0,sample:!!S.sample,items:S.items,hist:Object.values(S.hist||{})});
 const fromRemote=d=>{const hist={};for(const h of d.hist||[])hist[low(h.n)]=h;return{updated:d.updated||0,sample:!!d.sample,items:d.items||[],hist}};
-let ref=null,meta={pending:false,cache:true},signedIn=false;
+let uid=null,pend={},signedIn=false;
 function show(){
   if(!signedIn)return SL.status('Not signed in · saved on this phone only');
   if(!navigator.onLine)return SL.status('Offline · your changes will sync when you’re back online');
-  SL.status(meta.pending?'Syncing…':'Synced · works with no signal too');
+  SL.status(Object.values(pend).some(Boolean)?'Syncing…':'Synced · works with no signal too');
 }
 addEventListener('online',show);addEventListener('offline',show);
 async function boot(){
@@ -23,25 +23,26 @@ async function boot(){
     catch(e){const c=e.code||'';if(/popup-blocked|operation-not-supported|web-storage/.test(c))await A.signInWithRedirect(auth,p);else if(!/popup-closed|cancelled-popup/.test(c))SL.status('Couldn’t sign in ('+c+')')}
   };
   SL.onOut=()=>A.signOut(auth);
-  let pushT=0;
-  window.SL_push=S=>{if(!ref)return;clearTimeout(pushT);pushT=setTimeout(()=>F.setDoc(ref,toRemote(S)).catch(e=>SL.status('Sync problem ('+(e.code||e.message)+')')),300)};
-  let unsub=null;
+  const refs={},pushT={};let unsubs=[];
+  window.SL_push=(id,S)=>{const ref=refs[id];if(!ref)return;clearTimeout(pushT[id]);pushT[id]=setTimeout(()=>F.setDoc(ref,toRemote(S)).catch(e=>SL.status('Sync problem ('+(e.code||e.message)+')')),300)};
   A.onAuthStateChanged(auth,user=>{
-    if(unsub){unsub();unsub=null}
-    signedIn=!!user;ref=null;
+    unsubs.forEach(u=>u());unsubs=[];for(const k in refs)delete refs[k];pend={};
+    signedIn=!!user;
     SL.signed(user?(user.email||'Google account'):null);show();
     if(!user)return;
-    ref=F.doc(db,'users',user.uid,'lists','main');
-    unsub=F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
-      meta={pending:snap.metadata.hasPendingWrites,cache:snap.metadata.fromCache};
-      const L=SL.get();
-      if(snap.exists()){
-        const R=fromRemote(snap.data());
-        if(R.updated>(L.updated||0))SL.set(R);
-        else if((L.updated||0)>R.updated&&!meta.pending)window.SL_push(L);
-      }else if(!meta.cache){window.SL_push(L)}
-      show();
-    },e=>SL.status('Sync problem ('+(e.code||e.message)+')'));
+    for(const {id,doc} of SL.lists){
+      const ref=refs[id]=F.doc(db,'users',user.uid,'lists',doc);
+      unsubs.push(F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+        pend[id]=snap.metadata.hasPendingWrites;
+        const Lc=SL.get(id);
+        if(snap.exists()){
+          const R=fromRemote(snap.data());
+          if(R.updated>(Lc.updated||0))SL.set(id,R);
+          else if((Lc.updated||0)>R.updated&&!pend[id])window.SL_push(id,Lc);
+        }else if(!snap.metadata.fromCache&&(Lc.items.length||Object.keys(Lc.hist||{}).length))window.SL_push(id,Lc);
+        show();
+      },e=>SL.status('Sync problem ('+(e.code||e.message)+')')));
+    }
   });
 }
 if(CFG)boot().catch(e=>{console.error(e);SL.status(navigator.onLine?'Sync couldn’t start · saved on this phone':'Offline · saved on this phone')});

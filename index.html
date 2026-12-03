@@ -13,6 +13,11 @@
 :root{color-scheme:light;--bg:#fdfaff;--ink:#3b3150;--soft:#7a6f8f;--line:#efe6f6;--pink:#ffd6e5;--lav:#c9b8ff;--hot:#ff8fb3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.tabs{display:inline-flex;gap:4px;background:#ffffffa8;border-radius:999px;padding:4px;margin:0 0 14px}
+.tabs button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:38px;font-weight:700;font-size:14px;color:#6b5b80}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 3px 10px -6px #7a5aaa80}
+:root[data-list=xmas] .top{background:#d3efe2 radial-gradient(#ffffffd0 1.6px,transparent 2.2px) 0 0/26px 26px}
+:root[data-list=xmas] .gm,:root:not([data-list=xmas]) .gx{display:none}
 html,body{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -91,17 +96,25 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-  <div><h1>Shopping list</h1><p class="sum" id="sum"></p>
+  <div><div class="tabs" role="group" aria-label="Lists"><button data-l="main" aria-pressed="true">Groceries</button><button data-l="xmas" aria-pressed="false">Christmas</button></div><h1 id="ttl">Shopping list</h1><p class="sum" id="sum"></p>
     <div class="acts"><button class="pill" id="sign" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Sign in to sync</button><button class="pill" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy list</button><button class="pill" id="fresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>Start fresh</button></div>
   </div>
   <div class="tote" aria-hidden="true"><svg viewBox="0 0 200 172">
     <ellipse cx="100" cy="168" rx="70" ry="5" fill="#f2b6cb"/>
-    <g class="gd" data-i="0"><g transform="rotate(-18 60 55)"><rect x="48" y="14" width="24" height="78" rx="12" fill="#f6c48f"/><rect x="48" y="14" width="9" height="78" rx="4.5" fill="#fbdcb7"/><path d="M54 28l12-5M54 44l12-5M54 60l12-5" stroke="#d99456" stroke-width="3" stroke-linecap="round"/></g></g>
+    <g class="gm"><g class="gd" data-i="0"><g transform="rotate(-18 60 55)"><rect x="48" y="14" width="24" height="78" rx="12" fill="#f6c48f"/><rect x="48" y="14" width="9" height="78" rx="4.5" fill="#fbdcb7"/><path d="M54 28l12-5M54 44l12-5M54 60l12-5" stroke="#d99456" stroke-width="3" stroke-linecap="round"/></g></g>
     <g class="gd" data-i="1"><circle cx="150" cy="58" r="17" fill="#ff9fb6"/><circle cx="144" cy="52" r="5" fill="#ffc6d4"/><path d="M150 42c2-8 8-10 12-9-1 6-6 9-12 9z" fill="#7fd0a0"/></g>
     <g class="gd" data-i="2"><circle cx="84" cy="56" r="18" fill="#9fe0b9"/><circle cx="100" cy="44" r="16" fill="#b8ebcb"/><circle cx="92" cy="64" r="14" fill="#86d3a6"/></g>
     <g class="gd" data-i="3"><path d="M108 40l6-14h22l6 14z" fill="#bcdcff"/><rect x="108" y="40" width="34" height="46" rx="3" fill="#e6f2ff"/><rect x="108" y="54" width="34" height="12" fill="#a9d2ff"/><rect x="134" y="40" width="8" height="46" fill="#d3e7fb"/></g>
     <g class="gd" data-i="4"><circle cx="124" cy="70" r="15" fill="#ffd98a"/><circle cx="119" cy="65" r="4" fill="#ffecc0"/></g>
-    <g class="gd" data-i="5"><rect x="156" y="30" width="15" height="56" rx="7" fill="#a8e6e6"/><rect x="159" y="18" width="9" height="16" rx="3" fill="#8fd8d8"/><rect x="156" y="50" width="15" height="12" fill="#fff" opacity=".7"/></g>
+    <g class="gd" data-i="5"><rect x="156" y="30" width="15" height="56" rx="7" fill="#a8e6e6"/><rect x="159" y="18" width="9" height="16" rx="3" fill="#8fd8d8"/><rect x="156" y="50" width="15" height="12" fill="#fff" opacity=".7"/></g></g>
+    <g class="gx">
+    <g class="gd" data-i="0"><rect x="40" y="36" width="38" height="42" rx="4" fill="#ffb3cb"/><rect x="40" y="36" width="38" height="10" rx="3" fill="#ffc8d8"/><rect x="56" y="36" width="7" height="42" fill="#fff"/><circle cx="53" cy="32" r="6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="66" cy="32" r="6" fill="none" stroke="#fff" stroke-width="4"/></g>
+    <g class="gd" data-i="1"><path d="M152 14l22 62h-44z" fill="#8fd8b0"/><path d="M152 14l22 62h-14z" fill="#76c99d"/><circle cx="146" cy="52" r="3" fill="#ffb3cb"/><circle cx="158" cy="62" r="3" fill="#ffd98a"/><path d="M152 6l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd98a"/></g>
+    <g class="gd" data-i="2"><path d="M96 84V40a11 11 0 0 1 22 0" fill="none" stroke="#ff8fa3" stroke-width="8" stroke-linecap="round"/><path d="M96 84V40a11 11 0 0 1 22 0" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="5 7"/></g>
+    <g class="gd" data-i="3"><circle cx="124" cy="62" r="15" fill="#a9d2ff"/><circle cx="119" cy="57" r="4" fill="#d6eaff"/><rect x="119" y="43" width="10" height="6" rx="2" fill="#ffd98a"/></g>
+    <g class="gd" data-i="4"><rect x="74" y="50" width="28" height="30" rx="3" fill="#bfead3"/><rect x="85" y="50" width="6" height="30" fill="#ff9fbf"/><rect x="74" y="60" width="28" height="5" fill="#ff9fbf"/></g>
+    <g class="gd" data-i="5"><circle cx="144" cy="72" r="11" fill="#e3d9ff"/><circle cx="140" cy="68" r="3" fill="#f3eeff"/><rect x="140" y="59" width="8" height="5" rx="2" fill="#ffd98a"/></g>
+    </g>
     <path d="M66 74C66 24 96 24 96 74M104 74C104 24 134 24 134 74" fill="none" stroke="#a892f0" stroke-width="7" stroke-linecap="round"/>
     <path d="M28 74h144l-11 86q-1 6-7 6H46q-6 0-7-6z" fill="#c9b8ff"/>
     <path d="M136 74h36l-11 86q-1 6-7 6h-26z" fill="#b6a2f6"/>
@@ -112,7 +125,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <div class="wrap">
   <div class="add">
     <form class="bar" id="form" autocomplete="off">
-      <input id="inp" placeholder="Add something, e.g. 2 lemons" enterkeyhint="done" aria-label="Add an item">
+      <input id="inp" placeholder="Add something" enterkeyhint="done" aria-label="Add an item">
       <button type="button" class="cat" id="cat" hidden></button>
       <button class="rnd go" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
@@ -146,7 +159,18 @@ const CATS=[
  {id:'home',l:'Home & pets',c:'#e7dfff',d:'#9a85e0',k:['soap','shampoo','conditioner','toilet','kitchen roll','paper','bin bag','detergent','washing','dish','sponge','toothpaste','toothbrush','deodorant','tissue','foil','cling','batter','bulb','dog','cat','pet','treat','lessive','savon','papier','eponge','dentifrice','croquette','sac poubelle','essuie']},
  {id:'other',l:'Other',c:'#ecebf3',d:'#9a98b0',k:[]}];
 const DET=['frozen','veg','bakery','dairy','meat','drinks','home','pantry'];
-const C=id=>CATS.find(c=>c.id===id)||CATS[8];
+const XCATS=[
+ {id:'gifts',l:'Gifts',c:'#ffd9e2',d:'#ee8aa4',k:['gift','present','cadeau','toy','jouet','book','livre','perfume','parfum','scarf','echarpe','jumper','sweater','pull','lego','game','jeu','voucher','bon cadeau','jewel','bijou','watch','montre','for ','pour ']},
+ {id:'food',l:'Festive food',c:'#fff2b3',d:'#d9b52c',k:['buche','foie','champagne','prosecco','chocolat','chocolate','dinde','turkey','chapon','saumon','salmon','huitre','oyster','marron','chestnut','mince pie','pudding','stuffing','farce','cranberr','wine','vin','fromage','cheese','panettone','papillote','clementine','truffe','gateau','cake','biscuit','cookie','sablé','sable','pain d epice','gingerbread','nuts','noix','apero','smoked','fume','canape','blini','caviar','ham','jambon','pomme','orange']},
+ {id:'deco',l:'Decorations',c:'#d5f5e3',d:'#5cbf8a',k:['tree','sapin','light','guirlande','garland','ornament','bauble','boule','decoration','deco','candle','bougie','wreath','couronne','star','etoile','angel','ange','creche','nativity','tinsel','mistletoe','gui','houx','holly','advent','avent','stocking','chaussette','santa','pere noel','nappe','tablecloth','napkin','serviette']},
+ {id:'wrap',l:'Wrapping & cards',c:'#e7dfff',d:'#9a85e0',k:['wrapping','emballage','paper','papier','ribbon','ruban','bolduc','tape','scotch','card','carte','tag','etiquette','gift bag','pochette','box','boite','envelope','enveloppe','stamp','timbre']},
+ {id:'other',l:'Other',c:'#ecebf3',d:'#9a98b0',k:[]}];
+const LISTS={
+ main:{title:'Shopping list',doc:'main',cats:CATS,det:DET,def:'other',ls:'pastel-shopping-v1',ph:'Add something, e.g. 2 lemons',empty:'Your list is empty',hint:'Type above or tap one of your usuals.',seed:SEED},
+ xmas:{title:'Christmas list',doc:'christmas',cats:XCATS,det:['deco','food','wrap','gifts'],def:'gifts',ls:'pastel-shopping-xmas',ph:'Add something, e.g. fairy lights',empty:'Your Christmas list is empty',hint:'Add gifts, decorations, festive food or wrapping.',seed:{updated:1,sample:false,items:[],hist:{}}}};
+let cur='main';try{const c=localStorage.getItem('pastel-shopping-cur');if(LISTS[c])cur=c}catch(e){}
+const L=()=>LISTS[cur],CC=()=>L().cats;
+const C=id=>CC().find(c=>c.id===id)||CC()[CC().length-1];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const low=s=>s.trim().toLowerCase();
@@ -154,16 +178,17 @@ const norm=s=>low(s).replace(/œ/g,'oe').normalize('NFD').replace(/[̀-ͯ]/g,'')
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
-const LS='pastel-shopping-v1';
-let S=SEED,canStore=true;
-try{const L=JSON.parse(localStorage.getItem(LS)||'null');if(L&&L.items)S=L}catch(e){canStore=false}
+let canStore=true;const ST={};
+for(const id in LISTS){ST[id]=JSON.parse(JSON.stringify(LISTS[id].seed));try{const v=JSON.parse(localStorage.getItem(LISTS[id].ls)||'null');if(v&&v.items)ST[id]=v}catch(e){canStore=false}}
+let S=ST[cur];
+function show(id){cur=id;S=ST[id];manual=null;try{localStorage.setItem('pastel-shopping-cur',id)}catch(e){}document.documentElement.dataset.list=id;$('ttl').textContent=L().title;document.title=L().title;$('inp').placeholder=L().ph;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===id));if(editing){editing=null;$('ov').classList.remove('on')}render();scrollTo(0,0)}
 let undoSnap=null,tTimer=0,manual=null,editing=null;
-function detect(name){const n=norm(name),t=n.split(/[^a-z0-9]+/).filter(Boolean);for(const id of DET){for(const k of C(id).k){if(k.includes(' ')?n.includes(k):t.some(w=>w.startsWith(k)))return id}}return 'other'}
+function detect(name){const n=norm(name),t=n.split(/[^a-z0-9]+/).filter(Boolean);for(const id of L().det){for(const k of C(id).k){if(k.includes(' ')?n.includes(k):t.some(w=>w.startsWith(k)))return id}}return L().def}
 function parse(raw){let s=raw.trim().replace(/\s+/g,' ').replace(/[.,;:!?]+$/,''),q=1,m;if(!s)return null;if(m=s.match(/^(\d{1,2})\s*[x×]?\s+(.+)$/i)){q=+m[1];s=m[2]}else if(m=s.match(/^(.+?)\s*[x×]\s*(\d{1,2})$/i)){s=m[1];q=+m[2]}return{name:cap(s),qty:Math.max(1,q)}}
 function add(raw,cat){const p=parse(raw);if(!p)return;const key=low(p.name);const ex=S.items.find(i=>low(i.name)===key);const c=cat||(ex&&ex.cat)||(S.hist[key]&&S.hist[key].cat)||detect(p.name);
  if(ex){if(ex.done){ex.done=false;ex.qty=p.qty}else ex.qty+=p.qty;ex.cat=c}else S.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:p.name,qty:p.qty,cat:c,done:false});
  const h=S.hist[key]||{n:p.name,c:0};h.c++;h.cat=c;S.hist[key]=h;save()}
-function save(){S.updated=Date.now();try{localStorage.setItem(LS,JSON.stringify(S));canStore=true}catch(e){canStore=false}render();stat();if(window.SL_push)window.SL_push(S)}
+function save(){S.updated=Date.now();ST[cur]=S;try{localStorage.setItem(L().ls,JSON.stringify(S));canStore=true}catch(e){canStore=false}render();stat();if(window.SL_push)window.SL_push(cur,S)}
 function snap(msg){undoSnap=JSON.stringify(S.items);toast(msg,true)}
 function toast(msg,u){$('tmsg').textContent=msg;$('undo').hidden=!u;$('toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').classList.remove('on');undoSnap=null},4500)}
 function row(i){const c=C(i.cat);return`<li class="it${i.done?' done':''}" style="--c:${c.c};--d:${c.d}"><button class="tk" data-t="${esc(i.id)}" aria-pressed="${i.done}"><span class="box">${TICK}</span><span class="nm">${esc(i.name)}</span>${i.qty>1?`<span class="q">×${i.qty}</span>`:''}</button><button class="ed" data-e="${esc(i.id)}" aria-label="Edit ${esc(i.name)}">${PEN}</button></li>`}
@@ -171,7 +196,7 @@ function render(){
  const todo=S.items.filter(i=>!i.done),done=S.items.filter(i=>i.done),n=S.items.length;
  $('sum').textContent=!n?'Nothing on the list yet':!todo.length?'Everything’s in the basket. Nice one!':`${todo.length} to get · ${done.length} in the basket`;
  const k=n?Math.ceil(done.length/n*6):0;document.querySelectorAll('.gd').forEach(g=>g.classList.toggle('on',+g.dataset.i<k));
- $('list').innerHTML=todo.length?CATS.map(c=>{const its=todo.filter(i=>i.cat===c.id);return its.length?`<section class="grp" style="--d:${c.d}"><h2 class="gh"><i></i>${c.l} <small>${its.length}</small></h2><ul>${its.map(row).join('')}</ul></section>`:''}).join(''):`<div class="empty"><b>${n?'All done!':'Your list is empty'}</b>${n?'Clear the basket when you’re home.':'Type above or tap one of your usuals.'}</div>`;
+ $('list').innerHTML=todo.length?CC().map(c=>{const its=todo.filter(i=>i.cat===c.id);return its.length?`<section class="grp" style="--d:${c.d}"><h2 class="gh"><i></i>${c.l} <small>${its.length}</small></h2><ul>${its.map(row).join('')}</ul></section>`:''}).join(''):`<div class="empty"><b>${n?'All done!':L().empty}</b>${n?'Clear the basket when you’re home.':L().hint}</div>`;
  const bk=$('bk');bk.hidden=!done.length;bk.innerHTML=done.length?`<h2 class="gh"><span>In the basket <small>${done.length}</small></span><button class="lnk" id="clr">Clear basket</button></h2><ul>${done.map(row).join('')}</ul>`:'';
  const on=new Set(todo.map(i=>low(i.name)));const us=Object.values(S.hist).filter(h=>!on.has(low(h.n))).sort((a,b)=>b.c-a.c).slice(0,10);
  $('usu').innerHTML=us.length?'<span>Usuals</span>'+us.map(h=>`<button data-u="${esc(h.n)}">+ ${esc(h.n)}</button>`).join(''):'';
@@ -181,31 +206,33 @@ function chip(){const v=$('inp').value.trim(),b=$('cat');if(!v){b.hidden=true;ma
 let swOK=false,syncMsg='';
 function stat(){$('stat').textContent=syncMsg?syncMsg:!canStore?'This browser isn’t keeping your list. Open it from your home screen icon instead.':swOK?'Saved on this phone · works with no signal':'Saved on this phone'}
 function openEd(id){const i=S.items.find(x=>x.id===id);if(!i)return;editing={id,name:i.name,qty:i.qty,cat:i.cat};$('en').value=i.name;drawEd();$('ov').classList.add('on')}
-function drawEd(){$('qv').textContent=editing.qty;$('cg').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}" class="${c.id===editing.cat?'sel':''}" style="--c:${c.c}">${c.l}</button>`).join('')}
+function drawEd(){$('qv').textContent=editing.qty;$('cg').innerHTML=CC().map(c=>`<button type="button" data-c="${c.id}" class="${c.id===editing.cat?'sel':''}" style="--c:${c.c}">${c.l}</button>`).join('')}
 function closeEd(keep){if(!editing)return;const i=S.items.find(x=>x.id===editing.id);if(i&&keep){const nm=$('en').value.trim();if(nm)i.name=cap(nm);i.qty=editing.qty;i.cat=editing.cat;const h=S.hist[low(i.name)];if(h)h.cat=i.cat}editing=null;$('ov').classList.remove('on');if(keep)save()}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.t){const i=S.items.find(x=>x.id===t.dataset.t);if(i){i.done=!i.done;save()}}
+ if(t.dataset.l){if(t.dataset.l!==cur)show(t.dataset.l)}
+ else if(t.dataset.t){const i=S.items.find(x=>x.id===t.dataset.t);if(i){i.done=!i.done;save()}}
  else if(t.dataset.e)openEd(t.dataset.e);
  else if(t.dataset.u){add(t.dataset.u);toast('Added '+t.dataset.u,false)}
  else if(t.dataset.c&&editing){editing.cat=t.dataset.c;drawEd()}
  else if(t.id==='clr'){snap('Basket cleared');S.items=S.items.filter(i=>!i.done);save()}
  else if(t.id==='fresh'){snap('Started a fresh list');S.items=[];if(S.sample){S.sample=false;S.hist={}}save()}
  else if(t.id==='undo'&&undoSnap){S.items=JSON.parse(undoSnap);undoSnap=null;$('toast').classList.remove('on');save()}
- else if(t.id==='cat'){const id=$('cat').dataset.id,ix=CATS.findIndex(c=>c.id===id);manual=CATS[(ix+1)%CATS.length].id;chip()}
+ else if(t.id==='cat'){const id=$('cat').dataset.id,ix=CC().findIndex(c=>c.id===id);manual=CC()[(ix+1)%CC().length].id;chip()}
  else if(t.id==='qm'){editing.qty=Math.max(1,editing.qty-1);drawEd()}
  else if(t.id==='qp'){editing.qty=Math.min(99,editing.qty+1);drawEd()}
  else if(t.id==='ok')closeEd(true);
  else if(t.id==='del'){const nm=editing.name;snap('Removed '+nm);S.items=S.items.filter(i=>i.id!==editing.id);editing=null;$('ov').classList.remove('on');save()}
- else if(t.id==='copy'){const todo=S.items.filter(i=>!i.done);const txt=CATS.map(c=>{const its=todo.filter(i=>i.cat===c.id);return its.length?c.l+'\n'+its.map(i=>'- '+i.name+(i.qty>1?' ×'+i.qty:'')).join('\n'):''}).filter(Boolean).join('\n\n');
+ else if(t.id==='copy'){const todo=S.items.filter(i=>!i.done);let txt=CC().map(c=>{const its=todo.filter(i=>i.cat===c.id);return its.length?c.l+'\n'+its.map(i=>'- '+i.name+(i.qty>1?' ×'+i.qty:'')).join('\n'):''}).filter(Boolean).join('\n\n');if(txt)txt=L().title+'\n\n'+txt;
   if(!txt){toast('Nothing to copy',false);return}navigator.clipboard.writeText(txt).then(()=>toast('List copied',false),()=>toast('Copying isn’t allowed here',false))}
 });
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeEd(true)});
 $('form').addEventListener('submit',e=>{e.preventDefault();const v=$('inp').value;if(!v.trim())return;add(v,manual);$('inp').value='';manual=null;chip();$('inp').focus()});
 $('inp').addEventListener('input',()=>{if(!$('inp').value.trim())manual=null;chip()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editing)closeEd(true)});
-function start(){render();stat()}
-window.SL={get:()=>S,
- set:R=>{S=R;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()},
+function start(){show(cur);stat()}
+window.SL={lists:Object.keys(LISTS).map(id=>({id,doc:LISTS[id].doc})),
+ get:id=>ST[id],
+ set:(id,R)=>{ST[id]=R;try{localStorage.setItem(LISTS[id].ls,JSON.stringify(R))}catch(e){}if(id===cur){S=R;render()}},
  status:t=>{syncMsg=t;stat()},
  signed:email=>{$('sign').hidden=email!==null;$('out').hidden=email===null;if(email)$('out').textContent='Sign out ('+email+')'},
  onIn:null,onOut:null};
