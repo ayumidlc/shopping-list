@@ -239,6 +239,6 @@ window.SL={lists:Object.keys(LISTS).map(id=>({id,doc:LISTS[id].doc})),
 $('sign').addEventListener('click',()=>{if(SL.onIn)SL.onIn()});
 $('out').addEventListener('click',()=>{if(SL.onOut)SL.onOut()});
 start();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{swOK=true;stat()}).catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{swOK=true;stat()}).catch(()=>{})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }</script><script type="module" src="sync.js"></script></body></html>
