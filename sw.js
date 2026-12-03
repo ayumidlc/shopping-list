@@ -1,4 +1,4 @@
-const V='shopping-v2';
+const V='shopping-v3';
 const CORE=['./','index.html','config.js','sync.js','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const FB=['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(f=>'https://www.gstatic.com/firebasejs/10.12.2/'+f);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(FB.map(u=>c.add(u).catch(()=>{})))) ).then(()=>self.skipWaiting()))});
